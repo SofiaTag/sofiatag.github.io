@@ -413,7 +413,7 @@
       /* Footer */
       .foot { margin-top: 32px; border-top: 1px solid var(--x-hair-faint); padding: 24px 20px; border-radius: var(--r-l); background: var(--x-glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); position: relative; z-index: 1; }
       .x-foot__mark { display: inline-flex; align-items: center; gap: 12px; color: var(--x-ink-2); }
-      .x-foot__mark img { width: 36px; height: 36px; border-radius: 50%; }
+      .x-foot__mark img { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; }
       html, body, body *:not(input):not(textarea) { caret-color: transparent; }
     </style>
   <!--gh-meta-->
@@ -749,7 +749,7 @@
       </main>
 
       <footer class="foot">
-        <p class="x-foot__mark"><img class="x-logo-ring" src="nova_ops_logo.png" alt="Nova Ops LLC emblem" width="36" height="36" /> © 2026 Sofia Tahanova</p>
+        <p class="x-foot__mark"><img class="x-logo-ring" src="nova_ops_logo.png" alt="Nova Ops LLC emblem" width="36" height="36" /> <span>© 2026 Sofia Tahanova · Nova Ops LLC</span></p>
         <nav aria-label="Back to sections" data-auto></nav>
       </footer>
     </div>
