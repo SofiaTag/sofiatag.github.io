@@ -778,13 +778,22 @@
             grd.addColorStop(0, "rgba(" + c + ",1)"); grd.addColorStop(0.35, "rgba(" + c + ",0.45)"); grd.addColorStop(1, "rgba(" + c + ",0)");
             g.fillStyle = grd; g.fillRect(0, 0, 32, 32); return s;
           });
+          // Soft halo: a wide, faint radial glow drawn behind each mote so it reads against the teal.
+          var halos = palette.map(function (c) {
+            var s = document.createElement("canvas"); s.width = s.height = 64;
+            var g = s.getContext("2d"), grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+            grd.addColorStop(0, "rgba(" + c + ",0.16)"); grd.addColorStop(0.4, "rgba(" + c + ",0.06)"); grd.addColorStop(1, "rgba(" + c + ",0)");
+            g.fillStyle = grd; g.fillRect(0, 0, 64, 64); return s;
+          });
           var W = 0, H = 0, parts = [];
           for (var i = 0; i < N; i++) {
             var r = Math.random();
             // Dust motes: each its own slow speed (0.4x to 1.6x the old 0.004 average), a mostly-upward heading
             // within about 20 degrees of vertical, a small slow sideways sway, and a slow brightness shimmer.
             var ang = (Math.random() * 2 - 1) * 0.35;
-            parts.push({ x: Math.random(), y: Math.random(), size: 2 + Math.pow(Math.random(), 2) * 6, speed: 0.004 * (0.4 + Math.random() * 1.2), ang: ang, a: Math.min(1, (0.12 + Math.random() * 0.26) * 1.1 * 1.1), s: r < 0.72 ? 0 : r < 0.84 ? 1 : r < 0.95 ? 2 : 3,
+            // Size spread: base x1.1 x a factor from 0.7 to 1.5, clustered near the middle with only a few large ones.
+            var sf = 0.7 + 0.8 * Math.pow((Math.random() + Math.random() + Math.random()) / 3, 1.35);
+            parts.push({ x: Math.random(), y: Math.random(), size: (2 + Math.pow(Math.random(), 2) * 6) * 1.1 * sf, speed: 0.004 * (0.4 + Math.random() * 1.2), ang: ang, a: Math.min(1, (0.12 + Math.random() * 0.26) * 1.1 * 1.1 * 0.9), s: r < 0.72 ? 0 : r < 0.84 ? 1 : r < 0.95 ? 2 : 3,
               swayA: 3 + Math.random() * 9, swayW: (Math.PI * 2) / (6 + Math.random() * 8), swayP: Math.random() * Math.PI * 2,
               shW: (Math.PI * 2) / (4 + Math.random() * 4), shP: Math.random() * Math.PI * 2 });
           }
@@ -796,7 +805,9 @@
             parts.forEach(function (p) {
               var sway = reduce ? 0 : Math.sin(tNow * p.swayW + p.swayP) * p.swayA;
               ctx.globalAlpha = reduce ? p.a : Math.min(1, p.a * (1 + 0.18 * Math.sin(tNow * p.shW + p.shP)));
-              ctx.drawImage(sprites[p.s], p.x * W + sway - p.size / 2, p.y * H - p.size / 2, p.size, p.size);
+              var px = p.x * W + sway, py = p.y * H, hs = p.size * 3;
+              ctx.drawImage(halos[p.s], px - hs / 2, py - hs / 2, hs, hs);
+              ctx.drawImage(sprites[p.s], px - p.size / 2, py - p.size / 2, p.size, p.size);
             });
             ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
           }
