@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Sofia Tahanova · Operations & Project Manager</title>
     <meta name="description" content="Sofia Tahanova, operations and project manager in Asheville, NC. Results, case study, experience and skills." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -77,7 +77,7 @@
         box-shadow: 0 10px 40px rgb(0 0 0 / 0.3);
       }
       .x-nav__name { font: 600 19px/1 var(--x-serif); color: var(--x-gold-light); text-decoration: none; letter-spacing: 0.04em; white-space: nowrap; }
-      .x-nav__links { display: flex; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+      .x-nav__links { position: relative; display: flex; overflow-x: auto; scrollbar-width: none; min-width: 0; }
       .x-nav__links::-webkit-scrollbar { display: none; }
       .x-nav__links a {
         flex: none; padding: 8px 12px; border-radius: var(--r-pill);
@@ -91,11 +91,61 @@
         content: ""; position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; border-radius: 2px;
         background: linear-gradient(90deg, var(--x-gold-light), var(--x-orange));
       }
-      @media (max-width: 599px) {
-        .x-nav { padding-left: 14px; gap: 6px; width: 100%; }
-        .x-nav__name { font-size: 17px; display: inline-flex; align-items: center; min-height: var(--tap); }
+      /* Phones and small tablets: name on its own row, links on a clipped, scrollable row below it. */
+      @media (max-width: 719px) {
+        .x-nav {
+          flex-direction: column; align-items: stretch; gap: 0; width: 100%;
+          padding: 4px 6px 6px; border-radius: var(--r-l);
+        }
+        .x-nav__name { align-self: center; display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: 12px; font-size: 18px; }
+        .x-nav__links {
+          overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+          padding-inline: 10px; scroll-padding-inline: 10px;
+          border-top: 1px solid var(--x-hair-faint); padding-top: 4px;
+          -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+        }
+        .x-nav__links::after { content: ""; flex: none; width: 1px; }
+        .x-nav__links a {
+          display: flex; align-items: center; min-height: var(--tap);
+          padding-inline: 9px; font-size: 14px; letter-spacing: 0;
+        }
+        .x-nav__links a[aria-current="true"]::after { left: 9px; right: 9px; bottom: 5px; }
         .x-contact__mail { display: inline-flex; align-items: center; min-height: var(--tap); }
-        .x-nav__links a { display: flex; align-items: center; min-height: var(--tap); padding-inline: 10px; }
+        .section.x-sec { scroll-margin-top: 128px; }
+      }
+      @media (min-width: 420px) and (max-width: 719px) {
+        .x-nav__links { justify-content: safe center; }
+      }
+
+      /* General phone pass */
+      @media (max-width: 599px) {
+        html, body { overflow-x: clip; }
+        .page {
+          padding-left: max(20px, env(safe-area-inset-left, 0px));
+          padding-right: max(20px, env(safe-area-inset-right, 0px));
+          padding-bottom: max(32px, env(safe-area-inset-bottom, 0px));
+        }
+        .x-panel { padding: 24px 20px; }
+        .x-panel > * + * { margin-top: 24px; }
+        .x-hero { min-height: 0; padding-block: 40px 24px; }
+        .x-hero h1 { font-size: clamp(34px, 11vw, 44px); }
+        .x-sec .head h2 { font-size: clamp(26px, 8vw, 32px); }
+        .x-contact h2 { font-size: clamp(28px, 9vw, 36px); }
+        .x-contact__mail { font-size: clamp(22px, 6.4vw, 28px); }
+        .x-result__fig { font-size: clamp(38px, 11vw, 44px); }
+        .x-quote__body { font-size: clamp(20px, 6vw, 24px); }
+        h1, h2, h3, h4, .x-ba__what, .x-job__co { overflow-wrap: break-word; hyphens: auto; }
+        .x-panel p, .x-panel li, .x-panel dd { overflow-wrap: break-word; }
+        .x-ba__row { padding: 14px 16px; }
+        .x-chips li { max-width: 100%; overflow-wrap: anywhere; }
+        .x-hero .links .x-cta { flex: 1 1 auto; }
+        .x-job__top { gap: 12px; }
+        .x-job__top > div { min-width: 0; }
+        .x-about__photo { justify-self: center; width: 100%; }
+        img, svg, video, canvas { max-width: 100%; }
+        .x-art__frame img { max-width: none; }
+        .foot { padding-inline: 20px; }
       }
 
       /* Panels and dividers */
