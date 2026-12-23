@@ -85,8 +85,12 @@
         transition: color var(--dur-quick) ease, background var(--dur-quick) ease;
       }
       .x-nav__links a { position: relative; }
-      .x-nav__links a:hover { color: var(--x-coral); }
-      .x-nav__links a[aria-current="true"] { color: var(--x-gold-light); background: rgb(214 175 92 / 0.12); }
+      .x-nav__links a:focus, .x-nav__links a:active, .x-nav__links a:visited { color: var(--x-ink-2); outline: none; -webkit-tap-highlight-color: transparent; }
+      .x-nav__links a:focus-visible { outline: 2px solid var(--x-gold-light); outline-offset: 2px; }
+      @media (hover: hover) and (pointer: fine) {
+        .x-nav__links a:hover { color: var(--x-coral); }
+      }
+      .x-nav__links a[aria-current="true"], .x-nav__links a[aria-current="true"]:focus, .x-nav__links a[aria-current="true"]:active, .x-nav__links a[aria-current="true"]:visited, .x-nav__links a[aria-current="true"]:hover { color: var(--x-gold-light); background: rgb(214 175 92 / 0.12); }
       .x-nav__links a[aria-current="true"]::after {
         content: ""; position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; border-radius: 2px;
         background: linear-gradient(90deg, var(--x-gold-light), var(--x-orange));
@@ -233,7 +237,9 @@
       .x-sec .cards p { line-height: 1.75; color: var(--x-ink); }
       .x-sec .cards { gap: clamp(16px, 2.4vw, 28px); }
       .x-sec .cards > div { padding: clamp(24px, 3vw, 36px); }
-      .x-num { display: block; margin-bottom: 8px; font: 500 14px/1 var(--x-serif); letter-spacing: 0.2em; color: var(--x-cyan); }
+      .x-num { display: inline; font: 500 0.8em/1 var(--x-serif); letter-spacing: 0.06em; color: var(--x-cyan); }
+      .x-num::after { content: ""; display: inline-block; width: 1px; height: 0.8em; margin: 0 0.45em 0 0.5em; background: var(--x-hair-faint); vertical-align: baseline; }
+      .x-num__lead { white-space: nowrap; }
 
       /* Warm ombre panels: teal → burnt orange → coral → rose border, glow and inner wash.
          The case study sets the defaults; each other section turns the direction or shifts the start,
@@ -488,18 +494,15 @@
             </div>
             <div class="cards">
               <div>
-                <span class="x-num">I</span>
-                <h3>Execution Strategist</h3>
+                <h3><span class="x-num__lead"><span class="x-num" aria-hidden="true">I</span>Execution</span> Strategist</h3>
                 <p>Turning strategy into execution in fast-paced environments: aligning stakeholders, spotting bottlenecks, and guiding teams with structure, speed and purpose.</p>
               </div>
               <div>
-                <span class="x-num">II</span>
-                <h3>Process Architect</h3>
+                <h3><span class="x-num__lead"><span class="x-num" aria-hidden="true">II</span>Process</span> Architect</h3>
                 <p>Designing scalable systems and automations that save time and drive measurable growth.</p>
               </div>
               <div>
-                <span class="x-num">III</span>
-                <h3>Brand &amp; Content Builder</h3>
+                <h3><span class="x-num__lead"><span class="x-num" aria-hidden="true">III</span>Brand</span> &amp; Content Builder</h3>
                 <p>Growing brands through content, cross-platform promotion and storytelling across YouTube, Instagram and podcasts.</p>
               </div>
             </div>
@@ -805,6 +808,10 @@
         window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
         window.addEventListener("resize", sync, { passive: true });
         sync();
+        // Drop focus after a tap or click so only the scroll-spy link stays highlighted.
+        links.forEach(function (a) {
+          a.addEventListener("click", function (e) { if (e.detail > 0 || e.pointerType) a.blur(); });
+        });
 
         // Background parallax: the seamless painting tiles vertically (repeat-y, full width),
         // panning up at 15% of scroll speed, eased with a gentle lerp. Static under reduced motion.
