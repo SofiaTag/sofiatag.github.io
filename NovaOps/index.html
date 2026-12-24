@@ -306,28 +306,38 @@
         --x-dir: 180deg; --x-shift: 0%; --x-wash: 1; --x-veil: 0;
         --x-glow: 0 -6px 20px rgb(23 92 92 / 0.18), 0 5px 25px rgb(224 122 63 / 0.11), 0 14px 35px rgb(232 137 154 / 0.19);
         border: 1px solid transparent;
+        /* Translucent fill only; the gradient border is a masked 1px ring in ::before. */
         background:
-          linear-gradient(var(--x-dir), rgb(23 92 92 / 0.06), rgb(224 122 63 / 0.07) 45%, rgb(242 154 107 / 0.07) 70%, rgb(232 137 154 / 0.09)) padding-box,
-          linear-gradient(var(--x-glass-clear), var(--x-glass-clear)) padding-box,
-          linear-gradient(var(--x-dir), var(--x-teal) var(--x-shift), var(--x-orange) calc(40% + var(--x-shift) * 0.6), var(--x-coral) calc(68% + var(--x-shift) * 0.3), var(--x-rose) 100%) border-box;
+          linear-gradient(var(--x-dir), rgb(23 92 92 / 0.05), rgb(224 122 63 / 0.06) 45%, rgb(242 154 107 / 0.06) 70%, rgb(232 137 154 / 0.08)),
+          var(--x-glass-clear);
+        background-clip: padding-box;
         box-shadow: var(--x-glow);
         -webkit-backdrop-filter: blur(6px) saturate(1.1); backdrop-filter: blur(6px) saturate(1.1);
         text-shadow: 0 1px 12px rgb(0 0 0 / 0.45);
       }
       /* Gradient figures and gold buttons stay crisp without the shadow. */
       .x-panel--warm .x-result__fig, .x-panel--warm .x-cta { text-shadow: none; }
+      /* Gradient border ring: painted only in the 1px border area, so the interior stays see-through. */
       .x-panel--warm::before {
-        content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
-        background: linear-gradient(var(--x-dir), rgb(23 92 92 / 0.45) var(--x-shift), rgb(224 122 63 / 0.2) calc(38% + var(--x-shift) * 0.6), rgb(242 154 107 / 0.22) calc(66% + var(--x-shift) * 0.3), rgb(232 137 154 / 0.36) 100%);
-        opacity: var(--x-wash);
-        display: none;
+        content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; pointer-events: none;
+        padding: 1px; box-sizing: border-box;
+        background: linear-gradient(var(--x-dir), var(--x-teal) var(--x-shift), var(--x-orange) calc(40% + var(--x-shift) * 0.6), var(--x-coral) calc(68% + var(--x-shift) * 0.3), var(--x-rose) 100%);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        mask-composite: exclude;
       }
-      /* Only the Fair Air case study keeps an inner wash, softened. */
+      /* Only the Fair Air case study keeps an inner wash, softened, under its veil. */
       .x-warm--case { --x-wash: 0.3; --x-veil: 0.08; }
-      .x-warm--case::before { display: block; }
       .x-panel--warm::after {
         content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
-        background: radial-gradient(ellipse 72% 68% at 50% 50%, rgb(6 30 32 / var(--x-veil)) 0%, rgb(6 30 32 / var(--x-veil)) 55%, rgb(6 30 32 / calc(var(--x-veil) * 0.6)) 100%);
+        display: none;
+      }
+      .x-warm--case::after {
+        display: block;
+        background:
+          radial-gradient(ellipse 72% 68% at 50% 50%, rgb(6 30 32 / var(--x-veil)) 0%, rgb(6 30 32 / var(--x-veil)) 55%, rgb(6 30 32 / calc(var(--x-veil) * 0.6)) 100%),
+          linear-gradient(var(--x-dir), rgb(23 92 92 / calc(0.45 * var(--x-wash))) var(--x-shift), rgb(224 122 63 / calc(0.2 * var(--x-wash))) calc(38% + var(--x-shift) * 0.6), rgb(242 154 107 / calc(0.22 * var(--x-wash))) calc(66% + var(--x-shift) * 0.3), rgb(232 137 154 / calc(0.36 * var(--x-wash))) 100%);
       }
       /* Per-section variety */
       .x-warm--results { --x-dir: 135deg; --x-veil: 0;
