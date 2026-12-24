@@ -77,10 +77,10 @@
         --x-coral: #F29A6B;
         --x-rose: #E8899A;
         --x-ink: #F4EEE2;
-        --x-ink-2: #C7D3CF;
+        --x-ink-2: #D6E0DC;
         --x-glass: rgb(6 30 32 / 0.68);
         --x-glass-strong: rgb(6 30 32 / 0.82);
-        --x-glass-clear: rgb(6 30 32 / 0.38);
+        --x-glass-clear: rgb(6 30 32 / 0.44);
         --x-hair: rgb(214 175 92 / 0.32);
         --x-hair-faint: rgb(214 175 92 / 0.16);
         --x-serif: "Cormorant Garamond", "Cinzel", Georgia, serif;
@@ -100,20 +100,20 @@
       body { background: var(--x-bg); line-height: 1.75; }
       :focus-visible { outline-color: var(--x-gold-light); }
 
-      /* Background: the painting as a quiet, softened texture under a deep teal veil.
-         The veil sits at ~45% over the hero and settles to ~72% once the hero scrolls away. */
+      /* Background: the painting, clearly visible under a light teal veil.
+         The veil holds at a constant 30% on every screen, with no scroll ramp. */
       .x-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--x-bg); }
       .x-bg__img {
         position: absolute; left: -8px; right: -8px; top: 0; height: calc(100% + 100vw * 1818 / 1600 + 2px);
         background: url("flow_bg_seamless.jpg") center top / 100% auto repeat-y;
-        opacity: 0.8; filter: blur(2px) saturate(0.8) contrast(0.88) brightness(0.9);
+        opacity: 0.95; filter: blur(1px) saturate(0.8) contrast(0.88) brightness(1);
         transform: translate3d(0, 0, 0); will-change: transform; backface-visibility: hidden;
       }
-      .x-bg__veil { position: absolute; inset: 0; background: #082628; opacity: 0.45; }
+      .x-bg__veil { position: absolute; inset: 0; background: #082628; opacity: 0.3; }
       .x-bg__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
       .x-bg::after {
         content: ""; position: absolute; inset: 0;
-        background: radial-gradient(120% 90% at 50% 30%, transparent 0%, rgb(8 38 40 / 0.2) 60%, rgb(8 38 40 / 0.6) 100%);
+        background: radial-gradient(120% 90% at 50% 30%, transparent 0%, rgb(8 38 40 / 0.1) 60%, rgb(8 38 40 / 0.3) 100%);
       }
 
       .page { position: relative; z-index: 1; max-width: 1080px; gap: 0; padding-bottom: 32px; }
@@ -1070,17 +1070,6 @@
             if (l < box.scrollLeft || r > box.scrollLeft + box.clientWidth) box.scrollTo({ left: l, behavior: reduce ? "auto" : "smooth" });
           }
         }
-        // Teal veil: ~45% over the hero, settling to ~72% as the hero scrolls away.
-        var veil = document.getElementById("x-veil"), hero = document.querySelector(".x-hero"), veiling = false;
-        function setVeil() {
-          veiling = false;
-          var h = (hero && hero.offsetHeight) || window.innerHeight;
-          var t = Math.max(0, Math.min(1, window.scrollY / (h * 0.7)));
-          veil.style.opacity = (0.45 + 0.27 * t).toFixed(3);
-        }
-        window.addEventListener("scroll", function () { if (!veiling) { veiling = true; requestAnimationFrame(setVeil); } }, { passive: true });
-        window.addEventListener("resize", setVeil, { passive: true });
-        setVeil();
         window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
         window.addEventListener("resize", sync, { passive: true });
         sync();
