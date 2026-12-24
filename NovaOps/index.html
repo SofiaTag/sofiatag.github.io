@@ -3,8 +3,59 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Sofia Tahanova · Operations & Project Manager</title>
-    <meta name="description" content="Sofia Tahanova, operations and project manager in Asheville, NC. Results, case study, experience and skills." />
+    <title>Sofia Tahanova | Operations &amp; Project Manager in Asheville, NC</title>
+    <meta name="description" content="Sofia Tahanova is an operations and project manager in Asheville, NC who builds systems, automations and delivery workflows for small businesses and software teams." />
+    <meta name="author" content="Sofia Tahanova" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "#sofia-tahanova",
+            "name": "Sofia Tahanova",
+            "jobTitle": "Operations & Project Manager",
+            "description": "Operations and project manager in Asheville, NC who builds systems, automations and delivery workflows for small businesses and software teams.",
+            "address": { "@type": "PostalAddress", "addressLocality": "Asheville", "addressRegion": "NC", "addressCountry": "US" },
+            "email": "mailto:sofiatahanova@gmail.com",
+            "sameAs": ["https://www.linkedin.com/in/sofia-tahanova/"],
+            "knowsLanguage": ["English", "Ukrainian", "Russian"],
+            "knowsAbout": [
+              "Operations Management", "Business Process Improvement", "Operations Process Improvement", "Project Management", "Agile/Scrum", "Waterfall", "Risk management", "Change management", "Change control", "QA testing", "Stakeholder and client relations", "Vendor negotiation", "Recruiting and onboarding", "Business development", "Sales pipeline management", "Sales process redesign", "CRM design", "Content strategy", "Podcast and YouTube launch", "Localization", "Workflow automation", "Zapier", "Notion", "QuickBooks", "Bill.com", "Linear", "Toggl", "AI-assisted building"
+            ],
+            "worksFor": { "@type": "Organization", "name": "Aktïga", "url": "https://aktiga.com" },
+            "hasCredential": { "@type": "EducationalOccupationalCredential", "name": "Google Project Management Professional Certificate", "recognizedBy": { "@type": "Organization", "name": "Google" } }
+          },
+          {
+            "@type": "Organization",
+            "name": "Nova Ops LLC",
+            "description": "A consulting practice helping small businesses run smoother through operations, process design and project management.",
+            "founder": { "@id": "#sofia-tahanova" }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What does Sofia Tahanova do?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Sofia Tahanova is an operations and project manager with 5+ years leading projects. She builds systems, automations and delivery workflows for small businesses and software teams. She is Operations Manager / Project Manager at Aktïga and founder of Nova Ops LLC, a consulting practice for small businesses." }
+              },
+              {
+                "@type": "Question",
+                "name": "What tools does Sofia use?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Sofia works in Linear, Asana, ClickUp, Trello, Jira, Confluence, MS Project, Salesforce, Notion, Airtable, HubSpot, Mailchimp, Zapier, Google Workspace, Google Analytics, QuickBooks, Bill.com, OpenPhone, Slack, Loom, Canva, Figma, Toggl, LearnWorlds, and Claude for AI-assisted building." }
+              },
+              {
+                "@type": "Question",
+                "name": "Where is Sofia based?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Sofia is based in Asheville, North Carolina, and works hybrid with Aktïga, a software design and development studio there." }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -183,7 +234,7 @@
 
       /* Hero */
       .x-hero { min-height: min(88vh, 820px); display: grid; align-content: center; padding-block: 64px 32px; }
-      .x-hero__card { max-width: 760px; }
+      .x-hero__card { width: 100%; max-width: none; min-width: 0; box-sizing: border-box; justify-self: stretch; background: rgb(6 30 32 / 0.56); }
       .x-hero__eyebrow { color: var(--x-cyan); text-transform: uppercase; letter-spacing: 0.2em; font: var(--weight-medium) 12px/1.4 var(--sans); }
       .x-hero h1 { margin-top: 14px; font: 500 clamp(44px, 8vw, 88px)/1.02 var(--x-serif); color: var(--x-ink); letter-spacing: -0.005em; }
       .x-hero h1 em { font-style: italic; color: var(--x-gold-light); }
@@ -339,8 +390,8 @@
       .x-job li::marker { color: var(--x-gold); }
       .x-job__sub { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--x-hair-faint); }
       .x-job__sub h4 { margin: 0; font: var(--weight-bold) 14px/1.4 var(--sans); color: var(--x-ink); }
-      .x-job .link { color: var(--x-gold-light); text-decoration-color: var(--x-hair); transition: color var(--dur-quick) ease, text-decoration-color var(--dur-quick) ease; }
-      .x-job .link:hover { color: var(--x-coral); text-decoration-color: var(--x-orange); }
+      .x-sec .link { color: var(--x-gold-light); text-decoration-color: var(--x-hair); transition: color var(--dur-quick) ease, text-decoration-color var(--dur-quick) ease; }
+      .x-sec .link:hover { color: var(--x-coral); text-decoration-color: var(--x-orange); }
       @media (max-width: 599px) {
         .x-tl { padding-left: 22px; }
         .x-tl::before { left: 4px; }
@@ -410,28 +461,98 @@
       .x-job--art { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 280px); gap: 24px; align-items: start; }
       @media (max-width: 760px) { .x-job--art { grid-template-columns: 1fr; gap: 18px; } .x-job--art .x-art { order: -1; } }
 
+      /* Results: link from each figure to its journal post */
+      .x-result__link {
+        display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+        font: var(--weight-medium) 13px/1.4 var(--sans); letter-spacing: 0.02em;
+        color: var(--x-gold-light); text-decoration: underline; text-decoration-color: var(--x-hair); text-underline-offset: 3px;
+        transition: color var(--dur-quick) ease, text-decoration-color var(--dur-quick) ease;
+      }
+      .x-result__link::after { content: "\2192"; }
+      .x-result__link:hover { color: var(--x-coral); text-decoration-color: var(--x-orange); }
+      .x-result { display: flex; flex-direction: column; align-items: flex-start; }
+
+      /* Journal posts: dark teal glass cards inside the warm panel */
+      .x-panel > .head + .x-posts { margin-top: 16px; }
+      .x-posts { display: grid; gap: clamp(20px, 3vw, 32px); }
+      .x-post {
+        padding: clamp(22px, 3.4vw, 40px); border-radius: var(--r-m);
+        background: rgb(6 30 32 / 0.62); border: 1px solid rgb(242 154 107 / 0.2);
+        box-shadow: 0 12px 30px rgb(0 0 0 / 0.14);
+        scroll-margin-top: 84px;
+      }
+      .x-post > * + * { margin-top: 20px; }
+      .x-post__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: 13px; line-height: 1.5; color: var(--x-ink-2); letter-spacing: 0.02em; }
+      .x-post h3 { font-size: clamp(23px, 2.6vw, 30px); line-height: 1.2; }
+      .x-post__text > * + * { margin-top: 14px; }
+      .x-post__text p { line-height: 1.75; }
+      .x-post__grid { display: grid; gap: 22px; align-items: start; }
+      @media (min-width: 900px) { .x-post__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 32px; } }
+      .x-key {
+        display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: var(--r-pill);
+        font: var(--weight-medium) 12px/1.4 var(--sans); letter-spacing: 0.08em; text-transform: uppercase;
+        color: var(--x-coral); background: linear-gradient(90deg, rgb(224 122 63 / 0.16), rgb(232 137 154 / 0.16));
+        border: 1px solid rgb(242 154 107 / 0.5);
+      }
+      .x-key::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: linear-gradient(135deg, var(--x-gold-light), var(--x-rose)); }
+      .x-quote--side .x-quote__body { font-size: clamp(21px, 2.1vw, 24px); }
+      .x-quote__text { margin-top: 10px; font-size: 14px; line-height: 1.7; color: var(--x-ink); }
+      .x-post__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-top: 18px; border-top: 1px solid var(--x-hair-faint); }
+      .x-post__skills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: none; }
+      .x-post__skills > span { margin-right: 4px; font: var(--weight-medium) 12px/1.4 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--x-cyan); }
+      .x-top { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); font: var(--weight-medium) 13px/1 var(--sans); color: var(--x-gold-light); text-decoration: none; letter-spacing: 0.02em; transition: color var(--dur-quick) ease; }
+      .x-top::before { content: "\2191"; }
+      .x-top:hover { color: var(--x-coral); }
+
+      /* Skill chips that link to journal posts */
+      .x-skill, .x-tag {
+        display: inline-flex; align-items: center; padding: 6px 14px; border-radius: var(--r-pill);
+        font: var(--weight-medium) 13px/1.3 var(--sans); text-decoration: none;
+      }
+      .x-skill {
+        color: var(--x-gold-light); background: rgb(6 30 32 / 0.6); border: 1px solid var(--x-hair);
+        transition: color var(--dur-quick) ease, border-color var(--dur-quick) ease, background var(--dur-quick) ease;
+      }
+      .x-skill::after { content: "\2192"; margin-left: 6px; font-size: 11px; opacity: 0.7; }
+      .x-skill:hover { color: var(--x-coral); border-color: var(--x-coral); background: rgb(224 122 63 / 0.12); }
+      .x-tag { color: var(--x-ink); background: rgb(23 92 92 / 0.32); border: 1px solid var(--x-hair-faint); }
+      @media (max-width: 899px), (pointer: coarse) {
+        .x-skill, .x-result__link { min-height: var(--tap); }
+        .x-skill { padding: 4px 14px; }
+      }
+
+      /* Skill clusters */
+      .x-clusters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+      .x-cluster { padding: clamp(22px, 3vw, 32px); border-radius: var(--r-m); background: rgb(6 30 32 / 0.58); border: 1px solid rgb(242 154 107 / 0.2); scroll-margin-top: 84px; }
+      .x-cluster--wide { grid-column: 1 / -1; }
+      .x-cluster h3 { font-size: 22px; line-height: 1.25; }
+      .x-cluster__desc { margin-top: 8px; font-size: 14px; line-height: 1.7; color: var(--x-ink-2); }
+      .x-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; max-width: none; }
+      .x-cluster .x-chips { margin-top: 16px; }
+      @media (max-width: 760px) { .x-clusters { grid-template-columns: 1fr; } }
+
+      /* FAQ */
+      .x-warm--faq { --x-dir: 315deg; --x-shift: 8%; --x-veil: 0;
+        --x-glow: 6px 6px 20px rgb(23 92 92 / 0.15), -4px -4px 22px rgb(224 122 63 / 0.08), -8px -10px 30px rgb(232 137 154 / 0.12); }
+      .x-sec .x-faq h3 { font-size: 22px; line-height: 1.25; }
+      .x-faq p { margin-top: 10px; }
+      .x-contact__note { margin: 18px auto 0; color: var(--x-ink-2); }
+
+      @media (max-width: 719px) { .x-post, .x-cluster { scroll-margin-top: 128px; } }
+      @media (max-width: 599px) {
+        .x-post { padding: 20px 18px; }
+        .x-post h3 { overflow-wrap: break-word; hyphens: auto; }
+        .x-post__foot { flex-direction: column; align-items: flex-start; }
+        .x-skill, .x-tag { max-width: 100%; overflow-wrap: anywhere; }
+      }
+
       /* Footer */
       .foot { margin-top: 32px; border-top: 1px solid var(--x-hair-faint); padding: 24px 20px; border-radius: var(--r-l); background: var(--x-glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); position: relative; z-index: 1; }
       .x-foot__mark { display: inline-flex; align-items: center; gap: 12px; color: var(--x-ink-2); }
-      .x-foot__mark img { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; }
+      .x-foot__mark img { width: 36px; height: 36px; border-radius: 50%; }
       html, body, body *:not(input):not(textarea) { caret-color: transparent; }
     </style>
-  <!--gh-meta-->
-<link rel="canonical" href="https://sofiatag.github.io/NovaOps/" />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://sofiatag.github.io/NovaOps/" />
-<meta property="og:title" content="Sofia Tahanova | Operations &amp; Project Manager" />
-<meta property="og:description" content="Operations and project manager in Asheville, NC. Results, a business-transformation case study, experience and skills." />
-<meta property="og:image" content="https://sofiatag.github.io/og-image.jpg" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="627" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://sofiatag.github.io/og-image.jpg" />
-<link rel="icon" href="../favicon.ico" sizes="any" />
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
-<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png" />
-<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
-<!--/gh-meta-->
+  <link rel="canonical" href="https://sofiatag.github.io/NovaOps/" /><meta property="og:type" content="website" /><meta property="og:url" content="https://sofiatag.github.io/NovaOps/" /><meta property="og:title" content="Sofia Tahanova | Operations &amp; Project Manager" /><meta property="og:description" content="Operations and project manager in Asheville, NC. Results, journal case studies, experience and skills." /><meta property="og:image" content="https://sofiatag.github.io/og-image.jpg" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://sofiatag.github.io/og-image.jpg" /><link rel="icon" href="../favicon.ico" sizes="any" /><link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 </head>
   <body>
     <div class="x-bg" aria-hidden="true">
@@ -444,11 +565,12 @@
       <nav class="x-nav" aria-label="Sections">
         <a class="x-nav__name" href="#top">Sofia Tahanova</a>
         <div class="x-nav__links">
-          <a href="#about">About</a>
           <a href="#results">Results</a>
-          <a href="#case">Case study</a>
+          <a href="#journal">Journal</a>
           <a href="#experience">Experience</a>
           <a href="#skills">Skills</a>
+          <a href="#about">About</a>
+          <a href="#faq">FAQ</a>
           <a href="#contact">Contact</a>
         </div>
       </nav>
@@ -457,9 +579,9 @@
         <!-- HERO -->
         <section class="x-hero" aria-label="Introduction">
           <div class="x-panel x-hero__card x-reveal">
-            <p class="x-hero__eyebrow">Operations &amp; Project Management · Asheville, NC</p>
+            <p class="x-hero__eyebrow">Operations &amp; Project Manager</p>
             <h1>Hi, I'm <em>Sofia Tahanova.</em></h1>
-            <p class="x-hero__sub">Operations &amp; project manager in Asheville, NC, with 5+ years leading projects. I turn complex challenges into clear, actionable plans, and keep things moving.</p>
+            <p class="x-hero__sub">I'm an operations and project manager in Asheville, NC who builds systems, automations and delivery workflows for small businesses and software teams. With 5+ years leading projects, I turn complex challenges into clear, actionable plans, and keep things moving.</p>
             <div class="links">
               <a class="x-cta" href="mailto:sofiatahanova@gmail.com">Email me</a>
               <a class="x-cta x-cta--ghost" href="https://www.linkedin.com/in/sofia-tahanova/" target="_blank" rel="noopener">LinkedIn</a>
@@ -471,86 +593,174 @@
         <section class="section x-sec" id="results" data-nav="Results">
           <div class="x-panel x-panel--warm x-warm--results x-reveal">
             <div class="head">
-              <p class="head__eyebrow">Results</p>
-              <h2>Measurable outcomes, not just busy work.</h2>
+              <p class="head__eyebrow">Results first</p>
+              <h2>Messy operations in, clear systems and shipped projects out.</h2>
             </div>
             <div class="x-results">
-              <div class="x-result"><span class="x-result__fig">5+</span><span class="x-result__label"><strong>Years leading projects</strong> across software, marketing and field operations</span></div>
-              <div class="x-result"><span class="x-result__fig">$500K+</span><span class="x-result__label"><strong>Monthly recurring revenue supported</strong> through an Agile sales process redesign</span></div>
-              <div class="x-result"><span class="x-result__fig">83%</span><span class="x-result__label"><strong>Sales growth</strong> from integrating sales and marketing systems across 4 teams</span></div>
-              <div class="x-result"><span class="x-result__fig">~$5K</span><span class="x-result__label"><strong>Saved a year on business insurance:</strong> an $11K quote cut to about $6K, covering two companies</span></div>
-              <div class="x-result"><span class="x-result__fig">140+</span><span class="x-result__label"><strong>Lead pipeline built from scratch,</strong> with 7 new business clients in the first two months</span></div>
-              <div class="x-result"><span class="x-result__fig">20+</span><span class="x-result__label"><strong>Hours a week saved</strong> through workflow automation</span></div>
+              <div class="x-result"><span class="x-result__fig">5+ yrs</span><span class="x-result__label"><strong>Leading projects</strong> across software, marketing and field operations</span><a class="x-result__link" href="#experience">Experience</a></div>
+              <div class="x-result"><span class="x-result__fig">~$5K</span><span class="x-result__label"><strong>Saved a year on business insurance</strong> for an auto repair group: an $11K quote down to about $6K for two companies</span><a class="x-result__link" href="#fleet-partnership-program">Read the post</a></div>
+              <div class="x-result"><span class="x-result__fig">140+</span><span class="x-result__label"><strong>Lead pipeline built from scratch;</strong> 7 new business clients in the first two months</span><a class="x-result__link" href="#fleet-partnership-program">Read the post</a></div>
+              <div class="x-result"><span class="x-result__fig">$500K+</span><span class="x-result__label"><strong>Monthly recurring revenue supported</strong> through Agile sales process redesign</span><a class="x-result__link" href="#sales-process-redesign">Read the post</a></div>
+              <div class="x-result"><span class="x-result__fig">83%</span><span class="x-result__label"><strong>Sales growth</strong> from integrating sales and marketing systems across 4 teams</span><a class="x-result__link" href="#sales-process-redesign">Read the post</a></div>
+              <div class="x-result"><span class="x-result__fig">20+ hrs</span><span class="x-result__label"><strong>Saved a week</strong> through workflow automation</span><a class="x-result__link" href="#skills-automation">Automation skills</a></div>
             </div>
           </div>
+        </section>
+        <hr class="x-rule" />
 
+        <!-- WHAT I DO -->
+        <section class="section x-sec" id="what">
           <div class="x-panel x-panel--warm x-warm--do x-reveal">
             <figure class="x-art">
               <div class="x-art__frame"><img src="flow_systems.jpg" alt="A painted teal and gold river of nodes and gears flowing toward a gold star" width="1600" height="529" loading="lazy" decoding="async" /></div>
             </figure>
             <div class="head">
               <p class="head__eyebrow">What I do</p>
-              <h2>Three ways I move a business forward.</h2>
+              <h2>Strategy, systems and stories, delivered.</h2>
             </div>
             <div class="cards">
               <div>
                 <h3><span class="x-num__lead"><span class="x-num" aria-hidden="true">I</span>Execution</span> Strategist</h3>
-                <p>Turning strategy into execution in fast-paced environments: aligning stakeholders, spotting bottlenecks, and guiding teams with structure, speed and purpose.</p>
+                <p>I turn strategy into execution in fast-paced environments: aligning stakeholders, spotting bottlenecks, and guiding teams with structure, speed and purpose.</p>
               </div>
               <div>
                 <h3><span class="x-num__lead"><span class="x-num" aria-hidden="true">II</span>Process</span> Architect</h3>
-                <p>Designing scalable systems and automations that save time and drive measurable growth.</p>
+                <p>I design scalable systems and automations that save time and drive measurable growth, building from the ground up so teams can execute.</p>
               </div>
               <div>
                 <h3><span class="x-num__lead"><span class="x-num" aria-hidden="true">III</span>Brand</span> &amp; Content Builder</h3>
-                <p>Growing brands through content, cross-platform promotion and storytelling across YouTube, Instagram and podcasts.</p>
+                <p>I grow brands through strategic content, cross-platform promotion and storytelling across YouTube, Instagram and podcasts, blending creativity with analytics.</p>
               </div>
             </div>
           </div>
         </section>
         <hr class="x-rule" />
 
-        <!-- CASE STUDY -->
-        <section class="section x-sec" id="case" data-nav="Case study">
+        <!-- JOURNAL -->
+        <section class="section x-sec" id="journal" data-nav="Journal">
           <div class="x-panel x-panel--warm x-warm--case x-reveal">
             <figure class="x-art">
               <div class="x-art__frame"><img src="flow_chaos_to_clarity.jpg" alt="A painting of paper timesheets and sticky notes flowing into orderly gold calendar grids and an HVAC van" width="1600" height="529" loading="lazy" decoding="async" /></div>
               <figcaption>From chaos to clarity</figcaption>
             </figure>
             <div class="head">
-              <p class="head__eyebrow">Case study · Fair Air</p>
-              <h2>Business transformation in 4 months</h2>
-              <p class="head__sub">How I brought clarity, control and freedom back to a small business owner.</p>
+              <p class="head__eyebrow">Journal</p>
+              <h2>Four projects, told as short case studies.</h2>
+              <p class="head__sub">What the problem was, what I built, and what changed.</p>
             </div>
-            <p class="x-case__meta"><span class="pill">Fair Air Heating &amp; Cooling</span> <span class="pill">Jan – May 2025</span> <span class="pill">HVAC home services</span></p>
-            <div class="prose">
-              <p>What began as supporting an overwhelmed HVAC business owner became a full-time strategic role. In 4 months I:</p>
+            <div class="x-posts">
+              <article class="x-post x-reveal" id="fractional-operations-management">
+                <p class="x-post__meta"><span class="x-key">Fractional Operations Management</span><span>Fair Air · Jan – May 2025</span></p>
+                <h3>Business transformation in 4 months: clarity, control and freedom for a small business owner</h3>
+                <div class="x-post__grid">
+                  <div class="x-post__text">
+                    <p>What began as stepping in to support an overwhelmed small HVAC business owner quickly became a full-time strategic role. As Business Consultant and Fractional Operations Manager, I took on critical responsibilities, restructured them, and taught the owner and team to run them. In 4 months I:</p>
+                    <ul class="x-case__list">
+                      <li>Launched a time tracking system integrated with payroll, cutting admin time and improving accuracy</li>
+                      <li>Streamlined team communication in Google Workspace and OpenPhone</li>
+                      <li>Synced QuickBooks and Bill.com for seamless bookkeeping and expense tracking</li>
+                      <li>Built a Notion-based business operating system: CRM, project timelines, SOPs and team training</li>
+                      <li>Trained the team for long-term sustainability, reducing reliance on the owner</li>
+                    </ul>
+                  </div>
+                  <aside class="x-quote x-quote--side" aria-label="Result">
+                    <p class="x-quote__head">Result</p>
+                    <p class="x-quote__body">The owner got something he hadn't had in over 7 years: <em>freedom.</em></p>
+                    <p class="x-quote__text">With operations running independently, he took five vacations, including two two-week international trips, with no chaos, missed deadlines or lost revenue.</p>
+                  </aside>
+                </div>
+                <div class="x-ba" role="list" aria-label="Before and after">
+                  <div class="x-ba__row" role="listitem">
+                    <p class="x-ba__what">Time tracking</p>
+                    <p class="x-ba__before"><span class="x-ba__tag">Before</span>Handwritten paper timesheets, error-prone and slow</p>
+                    <p class="x-ba__arrow" aria-hidden="true">→</p>
+                    <p class="x-ba__after"><span class="x-ba__tag">After</span>Digital time tracking integrated with payroll</p>
+                  </div>
+                  <div class="x-ba__row" role="listitem">
+                    <p class="x-ba__what">Scheduling</p>
+                    <p class="x-ba__before"><span class="x-ba__tag">Before</span>No central calendar; jobs lived in texts or memory</p>
+                    <p class="x-ba__arrow" aria-hidden="true">→</p>
+                    <p class="x-ba__after"><span class="x-ba__tag">After</span>A structured calendar with jobs, inspections and team visibility</p>
+                  </div>
+                </div>
+                <div class="x-post__foot">
+                  <p class="x-post__skills"><span>Skills used</span><a class="x-skill" href="#skills-operations">Operations Management</a><a class="x-skill" href="#skills-automation">Workflow Automation</a><a class="x-skill" href="#skills-automation">Notion</a><a class="x-skill" href="#skills-automation">QuickBooks / Bill.com</a></p>
+                  <a class="x-top" href="#top">Back to top</a>
+                </div>
+              </article>
+
+              <article class="x-post x-reveal" id="fleet-partnership-program">
+                <p class="x-post__meta"><span class="x-key">Fleet Partnership Program</span><span>CarProRepair · Jan – Jul 2026</span></p>
+                <h3>Building a fleet program from zero to 7 business clients in two months</h3>
+                <div class="x-post__grid">
+                  <div class="x-post__text">
+                    <p>As Business Development &amp; Operations Consultant for an auto repair shop in Fletcher, NC, I started its fleet partnership program and helped the business grow into a second company, Car Pro Dealer Inc.</p>
+                    <ul class="x-case__list">
+                      <li>Built a pipeline of 140+ local service businesses (HVAC, plumbing, electrical, construction, restoration), reaching 80+ companies through 150+ calls, emails and visits.</li>
+                      <li>Brought in 7 new business clients in the first two months, including an electrical contractor with a fleet of about 60 vehicles.</li>
+                      <li>Cut annual business insurance by about $5K: from an $11K quote for one company to about $6K covering both.</li>
+                      <li>Designed a custom CRM with AI-assisted development that replaced three Notion databases, then wrote the sales playbook and delivered monthly pipeline reports.</li>
+                    </ul>
+                  </div>
+                  <aside class="x-quote x-quote--side" aria-label="Result">
+                    <p class="x-quote__head">Result</p>
+                    <p class="x-quote__body">B2B revenue, <em>built from zero.</em></p>
+                    <p class="x-quote__text">7 business clients in two months from a 140+ lead pipeline, plus insurance cut from $11K to about $6K.</p>
+                  </aside>
+                </div>
+                <div class="x-post__foot">
+                  <p class="x-post__skills"><span>Skills used</span><a class="x-skill" href="#skills-bizdev">Business Development</a><a class="x-skill" href="#skills-bizdev">CRM Design</a><a class="x-skill" href="#skills-operations">Vendor negotiation</a><a class="x-skill" href="#skills-automation">AI-assisted building</a></p>
+                  <a class="x-top" href="#top">Back to top</a>
+                </div>
+              </article>
+
+              <article class="x-post x-reveal" id="agile-marketing-production">
+                <p class="x-post__meta"><span class="x-key">Agile Marketing Production</span><span>Careerist Academy · 2021 – 2023</span></p>
+                <h3>Launching a podcast and YouTube channel in four months</h3>
+                <div class="x-post__grid">
+                  <div class="x-post__text">
+                    <p>As Lead Project Manager (Special Projects) at an EdTech bootcamp, I ran marketing production end to end with Agile in ClickUp: sprint planning, daily standups and retrospectives for a cross-functional team.</p>
+                    <ul class="x-case__list">
+                      <li>Led a four-month launch of the company's podcast and YouTube channels: 100% more outreach and 80,000+ views.</li>
+                      <li>Introduced risk tracking, change control and QA protocols.</li>
+                      <li>Ran weekly stakeholder meetings with dashboards, cutting project overruns by 25%.</li>
+                    </ul>
+                  </div>
+                  <aside class="x-quote x-quote--side" aria-label="Result">
+                    <p class="x-quote__head">Result</p>
+                    <p class="x-quote__body">Two new channels <em>in four months.</em></p>
+                    <p class="x-quote__text">80,000+ views, double the outreach and 25% fewer project overruns.</p>
+                  </aside>
+                </div>
+                <div class="x-post__foot">
+                  <p class="x-post__skills"><span>Skills used</span><a class="x-skill" href="#skills-project">Agile/Scrum</a><a class="x-skill" href="#skills-project">Risk management</a><a class="x-skill" href="#skills-content">Content Strategy</a><a class="x-skill" href="#skills-tools">ClickUp</a></p>
+                  <a class="x-top" href="#top">Back to top</a>
+                </div>
+              </article>
+
+              <article class="x-post x-reveal" id="sales-process-redesign">
+                <p class="x-post__meta"><span class="x-key">Sales Process Redesign</span><span>Careerist Academy · 2020 – 2021</span></p>
+                <h3>Redesigning sales with Agile to support $500K+ in monthly recurring revenue</h3>
+                <div class="x-post__grid">
+                  <div class="x-post__text">
+                    <p>As Sales Team Lead, before my promotion to Lead Project Manager, I redesigned sales processes with Agile, supporting $500K+ in monthly recurring revenue.</p>
+                    <ul class="x-case__list">
+                      <li>Led a project connecting sales and marketing systems across product, engineering, sales and support: delivered on budget, with sales up 83% across 4 teams.</li>
+                      <li>Rolled out a new sales incentive program for 25 reps with change management and training: a 30% boost in team performance.</li>
+                    </ul>
+                  </div>
+                  <aside class="x-quote x-quote--side" aria-label="Result">
+                    <p class="x-quote__head">Result</p>
+                    <p class="x-quote__body">A sales engine <em>that scaled.</em></p>
+                    <p class="x-quote__text">$500K+ in monthly recurring revenue supported, sales up 83% and team performance up 30%.</p>
+                  </aside>
+                </div>
+                <div class="x-post__foot">
+                  <p class="x-post__skills"><span>Skills used</span><a class="x-skill" href="#skills-bizdev">Sales process redesign</a><a class="x-skill" href="#skills-project">Agile delivery</a><a class="x-skill" href="#skills-operations">Change management</a></p>
+                  <a class="x-top" href="#top">Back to top</a>
+                </div>
+              </article>
             </div>
-            <ul class="x-case__list">
-              <li>Launched time tracking integrated with payroll</li>
-              <li>Streamlined team communication in Google Workspace and OpenPhone</li>
-              <li>Synced QuickBooks and Bill.com</li>
-              <li>Built a Notion business operating system: CRM, project timelines, SOPs and training</li>
-              <li>Trained the team to run it</li>
-            </ul>
-            <div class="x-ba" role="list" aria-label="Before and after">
-              <div class="x-ba__row" role="listitem">
-                <p class="x-ba__what">Time tracking</p>
-                <p class="x-ba__before"><span class="x-ba__tag">Before</span>Handwritten paper timesheets</p>
-                <p class="x-ba__arrow" aria-hidden="true">→</p>
-                <p class="x-ba__after"><span class="x-ba__tag">After</span>Digital tracking integrated with payroll</p>
-              </div>
-              <div class="x-ba__row" role="listitem">
-                <p class="x-ba__what">Scheduling</p>
-                <p class="x-ba__before"><span class="x-ba__tag">Before</span>No central calendar; jobs lived in texts or memory</p>
-                <p class="x-ba__arrow" aria-hidden="true">→</p>
-                <p class="x-ba__after"><span class="x-ba__tag">After</span>A structured calendar with jobs, inspections and team visibility</p>
-              </div>
-            </div>
-            <aside class="x-quote" aria-label="Result">
-              <p class="x-quote__head">The result</p>
-              <p class="x-quote__body">The owner got something he hadn't had in over 7 years: <em>freedom.</em> He took five vacations, including two two-week trips abroad, with no chaos, missed deadlines or lost revenue.</p>
-            </aside>
           </div>
         </section>
         <hr class="x-rule" />
@@ -560,22 +770,23 @@
           <div class="x-panel x-panel--warm x-warm--exp x-reveal">
             <div class="head">
               <p class="head__eyebrow">Experience</p>
-              <h2>Where I've led the work.</h2>
+              <h2>Where I've made things run better.</h2>
               <p class="head__sub">Newest first.</p>
             </div>
             <ol class="x-tl">
               <li class="x-job is-now x-reveal">
                 <div class="x-job__top"><div>
                   <h3 class="x-job__co">Aktïga</h3>
-                  <p class="x-job__role">Project Manager &amp; Operations Coordinator</p>
+                  <p class="x-job__role">Operations Manager / Project Manager</p>
                   <p class="x-job__meta"><b>Jun 2026 – Present</b> · Asheville, NC (hybrid) · Software design and development studio</p>
                 </div></div>
                 <ul>
                   <li>Project manager on the operations team, bringing scope, budget, risk and timeline discipline to client work.</li>
                   <li>Leads web and LMS builds for nonprofits and mission-driven organizations from kickoff to launch.</li>
-                  <li>PM and QA on <a class="link" href="https://aktiga.com/work/agenda-keeper" target="_blank" rel="noopener">Agenda Keeper</a>, Aktïga's meeting-agenda product.</li>
-                  <li>Built delivery workflows in Linear, Toggl and Google Workspace.</li>
+                  <li>PM and QA on Agenda Keeper, Aktïga's meeting-agenda software product (agendakeeper.com).</li>
+                  <li>Built delivery workflows in Linear, Toggl and Google Workspace that tightened handoffs and client care.</li>
                 </ul>
+                <p><a class="link" href="https://aktiga.com/work/agenda-keeper" target="_blank" rel="noopener">Agenda Keeper case study</a></p>
               </li>
               <li class="x-job is-now x-reveal">
                 <div class="x-job__top">
@@ -595,40 +806,45 @@
                   <p class="x-job__meta"><b>Jan 2026 – Jul 2026</b> · Fletcher, NC</p>
                 </div></div>
                 <ul>
-                  <li>Started the fleet partnership program and helped the business grow into a second company, Car Pro Dealer Inc.</li>
-                  <li>Cut business insurance from an $11K quote to about $6K covering both companies; supported the dealership expansion.</li>
-                  <li>Built a 140+ lead pipeline, reached 80+ companies and brought in 7 new business clients in two months.</li>
-                  <li>Designed a custom CRM with AI-assisted development, wrote the sales playbook and delivered monthly pipeline reports.</li>
+                  <li>Started the shop's fleet partnership program and helped the business grow into a second company, Car Pro Dealer Inc.</li>
+                  <li>Cut annual business insurance from an $11K quote for one company to about $6K covering both.</li>
+                  <li>Supported the dealership expansion, coordinating business development steps and calls with legal and insurance contacts.</li>
+                  <li>Built a pipeline of 140+ local service businesses (HVAC, plumbing, electrical, construction, restoration), reaching 80+ companies through 150+ calls, emails and visits.</li>
+                  <li>Brought in 7 new business clients in the program's first two months, including an electrical contractor with a fleet of about 60 vehicles.</li>
+                  <li>Designed a custom CRM with AI-assisted development that replaced three Notion databases.</li>
+                  <li>Wrote the sales playbook and delivered monthly pipeline reports.</li>
                 </ul>
               </li>
               <li class="x-job x-reveal">
                 <div class="x-job__top"><div>
-                  <h3 class="x-job__co">Fair Air Heating &amp; Cooling</h3>
+                  <h3 class="x-job__co">Fair Air</h3>
                   <p class="x-job__role">Business Consultant &amp; Fractional Operations Manager</p>
-                  <p class="x-job__meta"><b>Jan 2025 – May 2025</b> · Asheville, NC · HVAC home services</p>
+                  <p class="x-job__meta"><b>Jan 2025 – May 2025</b> · Asheville area, NC · HVAC home-services company</p>
                 </div></div>
-                <p>Rebuilt scheduling, payroll time tracking, bookkeeping and team systems. <a class="link" href="#case">Read the case study</a></p>
+                <p>Rebuilt scheduling, payroll time tracking, bookkeeping integrations and team systems in four months (<a class="link" href="#fractional-operations-management">see case study</a>).</p>
               </li>
               <li class="x-job x-job--art x-reveal">
                 <div>
                 <div class="x-job__top"><div>
                   <h3 class="x-job__co">Careerist Academy</h3>
-                  <p class="x-job__role">Lead Project Manager</p>
-                  <p class="x-job__meta"><b>Jun 2021 – Aug 2023</b> · Remote · EdTech bootcamp</p>
+                  <p class="x-job__role">Lead Project Manager (Special Projects)</p>
+                  <p class="x-job__meta"><b>Jun 2021 – Aug 2023</b> · Remote · EdTech bootcamp providing job training</p>
                 </div></div>
                 <ul>
-                  <li>Ran marketing production projects with Agile in ClickUp; introduced risk tracking, change control and QA.</li>
-                  <li>Led the 4-month podcast and YouTube launch: 100% more outreach and 80K+ views.</li>
-                  <li>Weekly stakeholder dashboards cut overruns by 25%.</li>
+                  <li>Managed marketing production projects end to end with Agile in ClickUp: sprint planning, daily standups and retrospectives for a cross-functional team.</li>
+                  <li>Introduced risk tracking, change control and QA protocols.</li>
+                  <li>Led a four-month launch of the company's podcast and YouTube channels: 100% more outreach and 80,000+ views.</li>
+                  <li>Ran weekly stakeholder meetings with dashboards, cutting project overruns by 25%.</li>
+                  <li>Onboarded and mentored team members on Agile, ClickUp and Notion.</li>
                 </ul>
                 <div class="x-job__sub">
-                  <h4>Sales Team Lead <span class="pill">Promoted</span></h4>
+                  <h4>Sales Team Lead <span class="pill">Promoted to Lead Project Manager</span></h4>
                   <p class="x-job__meta"><b>Jun 2020 – Jun 2021</b></p>
                   <ul>
-                    <li>Rolled out an incentive program for 25 reps: +30% performance.</li>
-                    <li>Agile sales redesign supporting $500K+ MRR.</li>
-                    <li>Integrated sales and marketing systems across 4 teams, on budget; sales +83%.</li>
-                    <li>Workshops cut closing time by 70%.</li>
+                    <li>Rolled out a new sales incentive program for 25 reps with change management and training: a 30% boost in team performance.</li>
+                    <li>Redesigned sales processes with Agile, supporting $500K+ in monthly recurring revenue.</li>
+                    <li>Led a project connecting sales and marketing systems across product, engineering, sales and support: delivered on budget, sales up 83%.</li>
+                    <li>Workshops cut closing time by 70%; improved ads cut marketing costs by 30%.</li>
                   </ul>
                 </div>
                 </div>
@@ -644,8 +860,8 @@
                   <p class="x-job__meta"><b>Jun 2019 – Jun 2020</b> · Asheville, NC</p>
                 </div></div>
                 <ul>
-                  <li>Grew the team from 8 to 20 reps in 12 months.</li>
-                  <li>Refined onboarding, cutting ramp-up time by 30%.</li>
+                  <li>Grew the team from 8 to 20 reps in 12 months by owning hiring.</li>
+                  <li>Refined onboarding with leadership, cutting ramp-up time by 30%.</li>
                 </ul>
               </li>
             </ol>
@@ -658,25 +874,39 @@
           <div class="x-panel x-panel--warm x-warm--skills x-reveal">
             <div class="head">
               <p class="head__eyebrow">Skills &amp; tools</p>
-              <h2>The toolkit behind the results.</h2>
+              <h2>Skills and tools I bring on day one.</h2>
+              <p class="head__sub">Linked skills open the journal post where I used them.</p>
             </div>
-            <div class="x-skills">
-              <div>
-                <h3>Project &amp; operations</h3>
-                <ul class="x-chips">
-                  <li>Project Management</li><li>Business Process Improvement</li><li>Operations Process Improvement</li><li>Agile / Scrum</li><li>Waterfall</li><li>Change Management</li><li>Risk Management</li><li>QA Testing</li><li>Stakeholder &amp; Client Relations</li><li>Vendor Negotiation</li><li>Recruiting &amp; Onboarding</li>
-                </ul>
+            <div class="x-clusters">
+              <div class="x-cluster" id="skills-operations">
+                <h3>Operations Management &amp; Process Improvement</h3>
+                <p class="x-cluster__desc">Rebuilding how small businesses run: scheduling, payroll time tracking, bookkeeping and team systems the team can run without the owner.</p>
+                <p class="x-tags"><a class="x-skill" href="#fractional-operations-management">Fractional Operations Management</a><a class="x-skill" href="#fractional-operations-management">Business Process Improvement</a><a class="x-skill" href="#fractional-operations-management">Operations Process Improvement</a><a class="x-skill" href="#sales-process-redesign">Change management</a><span class="x-tag">Stakeholder &amp; client relations</span><a class="x-skill" href="#fleet-partnership-program">Vendor negotiation</a><span class="x-tag">Recruiting &amp; onboarding</span></p>
               </div>
-              <div>
-                <h3>Growth</h3>
-                <ul class="x-chips">
-                  <li>Business Development</li><li>Sales Pipeline Management</li><li>CRM Design</li><li>Content Strategy</li><li>Localization</li>
-                </ul>
+              <div class="x-cluster" id="skills-project">
+                <h3>Project Management</h3>
+                <p class="x-cluster__desc">5+ years leading software, marketing and field projects from kickoff to launch, with scope, budget, risk and timeline discipline.</p>
+                <p class="x-tags"><span class="x-tag">Project Management</span><a class="x-skill" href="#agile-marketing-production">Agile/Scrum</a><a class="x-skill" href="#sales-process-redesign">Agile delivery</a><span class="x-tag">Waterfall</span><a class="x-skill" href="#agile-marketing-production">Risk management</a><a class="x-skill" href="#agile-marketing-production">Change control</a><a class="x-skill" href="#agile-marketing-production">QA testing</a></p>
               </div>
-              <div>
+              <div class="x-cluster" id="skills-bizdev">
+                <h3>Business Development &amp; CRM Design</h3>
+                <p class="x-cluster__desc">Building lead pipelines, sales playbooks and custom CRMs that turn outreach into clients, like a 140+ business pipeline and 7 clients in two months.</p>
+                <p class="x-tags"><a class="x-skill" href="#fleet-partnership-program">Business development</a><a class="x-skill" href="#fleet-partnership-program">Sales pipeline management</a><a class="x-skill" href="#fleet-partnership-program">CRM design</a><a class="x-skill" href="#sales-process-redesign">Sales process redesign</a></p>
+              </div>
+              <div class="x-cluster" id="skills-content">
+                <h3>Content Strategy &amp; Brand Growth</h3>
+                <p class="x-cluster__desc">Growing brands through content, cross-platform promotion and storytelling, including a podcast and YouTube launch that reached 80,000+ views.</p>
+                <p class="x-tags"><a class="x-skill" href="#agile-marketing-production">Content strategy</a><a class="x-skill" href="#agile-marketing-production">Podcast &amp; YouTube launch</a><span class="x-tag">Localization</span></p>
+              </div>
+              <div class="x-cluster x-cluster--wide" id="skills-automation">
+                <h3>Workflow Automation &amp; Systems</h3>
+                <p class="x-cluster__desc">Connecting tools so work runs by itself: automations that save 20+ hours a week, synced bookkeeping and delivery workflows.</p>
+                <p class="x-tags"><span class="x-tag">Zapier</span><a class="x-skill" href="#fractional-operations-management">Notion</a><a class="x-skill" href="#fractional-operations-management">QuickBooks / Bill.com</a><span class="x-tag">Linear</span><span class="x-tag">Toggl</span><a class="x-skill" href="#fleet-partnership-program">AI-assisted building</a></p>
+              </div>
+              <div class="x-cluster x-cluster--wide" id="skills-tools">
                 <h3>Tools</h3>
                 <ul class="x-chips x-chips--tools">
-                  <li>Linear</li><li>Asana</li><li>ClickUp</li><li>Trello</li><li>Jira</li><li>Confluence</li><li>Notion</li><li>Airtable</li><li>HubSpot</li><li>Salesforce</li><li>Mailchimp</li><li>Zapier</li><li>Google Workspace</li><li>Google Analytics</li><li>QuickBooks</li><li>Bill.com</li><li>OpenPhone</li><li>Slack</li><li>Loom</li><li>Canva</li><li>Figma</li><li>Toggl</li><li>LearnWorlds</li><li>MS Project</li><li>Claude &amp; AI-assisted building</li>
+                  <li>Linear</li><li>Asana</li><li>ClickUp</li><li>Trello</li><li>Jira</li><li>Confluence</li><li>MS Project</li><li>Salesforce</li><li>Notion</li><li>Airtable</li><li>HubSpot</li><li>Mailchimp</li><li>Zapier</li><li>Google Workspace</li><li>Google Analytics</li><li>QuickBooks</li><li>Bill.com</li><li>OpenPhone</li><li>Slack</li><li>Loom</li><li>Canva</li><li>Figma</li><li>Toggl</li><li>LearnWorlds</li><li>Claude and AI-assisted building</li>
                 </ul>
               </div>
             </div>
@@ -684,8 +914,8 @@
 
           <div class="x-panel x-panel--warm x-warm--edu x-reveal">
             <div class="head">
-              <p class="head__eyebrow">Education &amp; languages</p>
-              <h2>Always learning.</h2>
+              <p class="head__eyebrow">Credentials</p>
+              <h2>Education &amp; languages</h2>
             </div>
             <div class="x-edu">
               <div>
@@ -695,7 +925,7 @@
               <div>
                 <p class="x-edu__k">Program</p>
                 <h3>Discover Praxis Business Program</h3>
-                <p>Intensive program; top 5% of applicants.</p>
+                <p>6-month intensive; top 5% of applicants.</p>
               </div>
               <div>
                 <p class="x-edu__k">Languages</p>
@@ -716,12 +946,12 @@
               <div>
                 <div class="head">
                   <p class="head__eyebrow">About me</p>
-                  <h2>Beyond the project plan.</h2>
+                  <h2>Integrity, clarity and forward momentum.</h2>
                 </div>
                 <div class="prose">
-                  <p><strong>Constantly learning</strong> through audiobooks, courses, and systems like GTD and Building a Second Brain.</p>
-                  <p><strong>Outdoors in the Western North Carolina mountains:</strong> hiking, kayaking and paddleboarding in summer, snowboarding in winter, and riding my motorcycle in spring and fall.</p>
-                  <p>Also espresso-making and strategy game nights with friends.</p>
+                  <p>I'm <strong>constantly learning</strong> through audiobooks and online courses, and I love systems like GTD and Building a Second Brain.</p>
+                  <p>At home I'm perfecting my espresso, and I'm always up for strategy board games and game nights with friends.</p>
+                  <p>When I'm not managing projects, I'm <strong>outdoors in the Western North Carolina mountains:</strong> hiking, kayaking and paddleboarding in summer, snowboarding in winter, and riding my motorcycle in spring and fall.</p>
                   <p class="x-values">Integrity, clarity and forward momentum drive everything I do.</p>
                 </div>
               </div>
@@ -734,12 +964,38 @@
         </section>
         <hr class="x-rule" />
 
+        <!-- FAQ -->
+        <section class="section x-sec" id="faq" data-nav="FAQ">
+          <div class="x-panel x-panel--warm x-warm--faq x-reveal">
+            <div class="head">
+              <p class="head__eyebrow">FAQ</p>
+              <h2>Quick answers about Sofia.</h2>
+            </div>
+            <div class="cards x-faq">
+              <div>
+                <h3>What does Sofia Tahanova do?</h3>
+                <p>Sofia is an operations and project manager with 5+ years leading projects. She builds systems, automations and delivery workflows for small businesses and software teams, works at Aktïga, and founded Nova Ops LLC.</p>
+              </div>
+              <div>
+                <h3>What tools does Sofia use?</h3>
+                <p>Linear, ClickUp, Asana, Jira, Notion, Airtable, Salesforce, HubSpot, Zapier, Google Workspace, QuickBooks, Bill.com, Toggl and Claude for AI-assisted building, among <a class="link" href="#skills-tools">others</a>.</p>
+              </div>
+              <div>
+                <h3>Where is Sofia based?</h3>
+                <p>Asheville, North Carolina, working hybrid with Aktïga, a software design and development studio.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <hr class="x-rule" />
+
         <!-- CONTACT -->
         <section class="section x-sec" id="contact" data-nav="Contact">
           <div class="x-panel x-panel--warm x-warm--contact x-contact x-reveal">
-            <p class="x-hero__eyebrow">Contact</p>
+            <p class="x-hero__eyebrow">Get in touch</p>
             <h2>Let's talk if we're a good fit.</h2>
             <a class="x-contact__mail" href="mailto:sofiatahanova@gmail.com">sofiatahanova@gmail.com</a>
+            <p class="x-contact__note">Email me or connect on LinkedIn.</p>
             <div class="links">
               <a class="x-cta" href="mailto:sofiatahanova@gmail.com">Email me</a>
               <a class="x-cta x-cta--ghost" href="https://www.linkedin.com/in/sofia-tahanova/" target="_blank" rel="noopener">LinkedIn</a>
@@ -749,7 +1005,7 @@
       </main>
 
       <footer class="foot">
-        <p class="x-foot__mark"><img class="x-logo-ring" src="nova_ops_logo.png" alt="Nova Ops LLC emblem" width="36" height="36" /> <span>© 2026 Sofia Tahanova · Nova Ops LLC</span></p>
+        <p class="x-foot__mark"><img class="x-logo-ring" src="nova_ops_logo.png" alt="Nova Ops LLC emblem" width="36" height="36" /> © 2026 Sofia Tahanova · Nova Ops LLC</p>
         <nav aria-label="Back to sections" data-auto></nav>
       </footer>
     </div>
