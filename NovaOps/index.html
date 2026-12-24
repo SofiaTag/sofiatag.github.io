@@ -80,6 +80,7 @@
         --x-ink-2: #C7D3CF;
         --x-glass: rgb(6 30 32 / 0.68);
         --x-glass-strong: rgb(6 30 32 / 0.82);
+        --x-glass-clear: rgb(6 30 32 / 0.38);
         --x-hair: rgb(214 175 92 / 0.32);
         --x-hair-faint: rgb(214 175 92 / 0.16);
         --x-serif: "Cormorant Garamond", "Cinzel", Georgia, serif;
@@ -306,10 +307,15 @@
         --x-glow: 0 -6px 20px rgb(23 92 92 / 0.18), 0 5px 25px rgb(224 122 63 / 0.11), 0 14px 35px rgb(232 137 154 / 0.19);
         border: 1px solid transparent;
         background:
-          linear-gradient(var(--x-glass), var(--x-glass)) padding-box,
+          linear-gradient(var(--x-dir), rgb(23 92 92 / 0.06), rgb(224 122 63 / 0.07) 45%, rgb(242 154 107 / 0.07) 70%, rgb(232 137 154 / 0.09)) padding-box,
+          linear-gradient(var(--x-glass-clear), var(--x-glass-clear)) padding-box,
           linear-gradient(var(--x-dir), var(--x-teal) var(--x-shift), var(--x-orange) calc(40% + var(--x-shift) * 0.6), var(--x-coral) calc(68% + var(--x-shift) * 0.3), var(--x-rose) 100%) border-box;
         box-shadow: var(--x-glow);
+        -webkit-backdrop-filter: blur(6px) saturate(1.1); backdrop-filter: blur(6px) saturate(1.1);
+        text-shadow: 0 1px 12px rgb(0 0 0 / 0.45);
       }
+      /* Gradient figures and gold buttons stay crisp without the shadow. */
+      .x-panel--warm .x-result__fig, .x-panel--warm .x-cta { text-shadow: none; }
       .x-panel--warm::before {
         content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
         background: linear-gradient(var(--x-dir), rgb(23 92 92 / 0.45) var(--x-shift), rgb(224 122 63 / 0.2) calc(38% + var(--x-shift) * 0.6), rgb(242 154 107 / 0.22) calc(66% + var(--x-shift) * 0.3), rgb(232 137 154 / 0.36) 100%);
@@ -317,7 +323,7 @@
         display: none;
       }
       /* Only the Fair Air case study keeps an inner wash, softened. */
-      .x-warm--case { --x-wash: 0.5; --x-veil: 0.25; }
+      .x-warm--case { --x-wash: 0.3; --x-veil: 0.08; }
       .x-warm--case::before { display: block; }
       .x-panel--warm::after {
         content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
@@ -345,6 +351,14 @@
       .x-panel--warm .x-chips li { background: rgb(6 30 32 / 0.6); }
       .x-panel--warm .x-chips--tools li { background: #233a33; }
       .x-panel--warm .x-ba__row { background: rgb(6 30 32 / 0.55); }
+      .x-panel--warm .x-tag { background: rgb(23 92 92 / 0.55); }
+      /* Result boxes: solid inner cards on the clear panel, on every screen size. */
+      .x-panel--warm .x-results { gap: 16px; }
+      .x-panel--warm .x-results > .x-result:nth-child(n) {
+        padding: 24px 26px; border-radius: var(--r-m);
+        background: rgb(6 30 32 / 0.58); border: 1px solid rgb(242 154 107 / 0.2);
+      }
+      @media (max-width: 599px) { .x-panel--warm .x-results > .x-result:nth-child(n) { padding: 20px; } }
       .x-panel--warm .x-quote { background: linear-gradient(135deg, rgb(6 30 32 / 0.72), rgb(70 28 40 / 0.6)); border-color: rgb(232 137 154 / 0.55); }
       .x-case__meta { display: flex; flex-wrap: wrap; gap: 8px; }
       .x-case__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
