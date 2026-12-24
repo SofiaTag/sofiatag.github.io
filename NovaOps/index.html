@@ -234,7 +234,13 @@
 
       /* Hero */
       .x-hero { min-height: min(88vh, 820px); display: grid; align-content: center; padding-block: 64px 32px; }
-      .x-hero__card { width: 100%; max-width: none; min-width: 0; box-sizing: border-box; justify-self: stretch; background: rgb(6 30 32 / 0.56); }
+      .x-hero__card { width: 100%; max-width: none; min-width: 0; box-sizing: border-box; justify-self: stretch; }
+      /* Hero card: clearly see-through on every screen size; no media query overrides this. */
+      .x-panel.x-hero__card {
+        background: rgb(6 30 32 / 0.38);
+        -webkit-backdrop-filter: blur(6px) saturate(1.1); backdrop-filter: blur(6px) saturate(1.1);
+      }
+      .x-hero__card .x-hero__eyebrow, .x-hero__card h1, .x-hero__card .x-hero__sub { text-shadow: 0 1px 12px rgb(0 0 0 / 0.45); }
       .x-hero__eyebrow { color: var(--x-cyan); text-transform: uppercase; letter-spacing: 0.2em; font: var(--weight-medium) 12px/1.4 var(--sans); }
       .x-hero h1 { margin-top: 14px; font: 500 clamp(44px, 8vw, 88px)/1.02 var(--x-serif); color: var(--x-ink); letter-spacing: -0.005em; }
       .x-hero h1 em { font-style: italic; color: var(--x-gold-light); }
